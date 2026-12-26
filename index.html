@@ -1141,8 +1141,8 @@ function B(x0,y0,z0,x1,y1,z1,c,ed=true,m){const g=new THREE.BoxGeometry(x1-x0,y1
 function cyl(x,y0,y1,z,rad,c,seg=12,m,r2){const k=new THREE.Mesh(new THREE.CylinderGeometry(rad,r2==null?rad:r2,y1-y0,seg),m||mat(c));k.position.set(x,(y0+y1)/2,z);G.add(k);return k;}
 function b2(ax,n0,n1,a0,a1,y0,y1,c,ed=true){const N0=Math.min(n0,n1),N1=Math.max(n0,n1);return ax==='x'?B(N0,y0,a0,N1,y1,a1,c,ed):B(a0,y0,N0,a1,y1,N1,c,ed);}
 function front(ax,c,dir,a0,a1,y0,y1,h,col){col=col||C.cab;const g=0.003;a0+=g;a1-=g;y0+=g;y1-=g;
-b2(ax,c,c+dir*0.02,a0,a1,y0,y1,col);const w=a1-a0,ht=y1-y0,rr=0.06,o0=c+dir*0.02,o1=c+dir*0.028;
-if(ht>0.22&&w>0.2){b2(ax,o0,o1,a0,a0+rr,y0,y1,col);b2(ax,o0,o1,a1-rr,a1,y0,y1,col);b2(ax,o0,o1,a0+rr,a1-rr,y1-rr,y1,col);b2(ax,o0,o1,a0+rr,a1-rr,y0,y0+rr,col);}
+b2(ax,c,c+dir*0.02,a0,a1,y0,y1,col);const w=a1-a0,ht=y1-y0,mn=Math.min(w,ht),rr=mn<0.17?0.035:mn<0.26?0.04:0.06,o0=c+dir*0.02,o1=c+dir*0.028;
+if(ht>0.12&&w>0.12){b2(ax,o0,o1,a0,a0+rr,y0,y1,col);b2(ax,o0,o1,a1-rr,a1,y0,y1,col);b2(ax,o0,o1,a0+rr,a1-rr,y1-rr,y1,col);b2(ax,o0,o1,a0+rr,a1-rr,y0,y0+rr,col);}
 const hp=c+dir*0.028,hq=c+dir*0.045;
 if(h==='cup'){const m=(a0+a1)/2;b2(ax,hp,hq,m-0.045,m+0.045,y1-0.075,y1-0.045,C.brass,false);}
 else if(h&&h.k){b2(ax,hp,hq,h.k[0]-0.014,h.k[0]+0.014,h.k[1]-0.014,h.k[1]+0.014,C.brass,false);}}
@@ -1255,21 +1255,21 @@ B(2.62,0.1,0.64,3.2,0.86,1.10,C.cab,false);B(2.62,0.1,1.58,3.2,0.86,3.69,C.cab,f
 const xc=2.62,dn=-1;
 front('x',xc,dn,0.64,1.09,0.1,0.86,'cup');
 front('x',xc,dn,1.09,1.59,0.1,0.86,{k:[1.54,0.78]});
-[[0.1,0.29],[0.29,0.48],[0.48,0.67],[0.67,0.86]].forEach(([y0,y1])=>front('x',xc,dn,1.59,2.04,y0,y1,'cup'));[[0.1,0.42],[0.42,0.7],[0.7,0.86]].forEach(([y0,y1])=>front('x',xc,dn,2.04,2.64,y0,y1,'cup'));
-front('x',xc,dn,2.64,2.84,0.1,0.86,'cup');
-front('x',xc,dn,2.84,3.44,0.1,0.26,'cup');
-B(2.598,0.265,2.845,2.62,0.855,3.435,C.app);B(2.575,0.78,2.89,2.585,0.795,3.39,C.steel,false);
-front('x',xc,dn,3.44,3.67,0.1,0.86,{k:[3.48,0.5]});
+[[0.1,0.29],[0.29,0.48],[0.48,0.67],[0.67,0.86]].forEach(([y0,y1])=>front('x',xc,dn,1.59,2.04,y0,y1,'cup'));[[0.1,0.385],[0.385,0.67],[0.67,0.86]].forEach(([y0,y1])=>front('x',xc,dn,2.04,2.64,y0,y1,'cup'));
+front('x',xc,dn,2.64,2.865,0.1,0.86,'cup');
+front('x',xc,dn,2.865,3.465,0.1,0.26,'cup');
+B(2.598,0.265,2.87,2.62,0.855,3.46,C.app);B(2.575,0.78,2.915,2.585,0.795,3.415,C.steel,false);
+front('x',xc,dn,3.465,3.67,0.1,0.86,{k:[3.505,0.5]});
 
 slab([[2.58,0.64],[3.2,0.64],[3.2,1.10],[FX0,1.10],[FX0,2.0],[3.2,2.0],[3.2,3.67],[2.58,3.67]],[[[2.7,1.13],[3.08,1.13],[3.08,1.55],[2.7,1.55]]],0.86,0.04,C.top);
 B(2.7,0.70,1.13,3.08,0.705,1.55,0,false,steelM);B(2.7,0.705,1.13,2.705,0.90,1.55,0,false,steelM);B(3.075,0.705,1.13,3.08,0.90,1.55,0,false,steelM);B(2.705,0.705,1.13,3.075,0.90,1.135,0,false,steelM);B(2.705,0.705,1.545,3.075,0.90,1.55,0,false,steelM);B(2.665,0.90,1.10,3.115,0.906,1.13,0,true,steelM);B(2.665,0.90,1.55,3.115,0.906,1.58,0,true,steelM);B(2.665,0.90,1.13,2.70,0.906,1.55,0,true,steelM);B(3.08,0.90,1.13,3.115,0.906,1.55,0,true,steelM);cyl(2.89,0.705,0.709,1.34,0.035,0x4a4d50,20);
 cyl(3.13,0.9,1.22,1.34,0.014,C.brass);B(2.95,1.2,1.325,3.14,1.225,1.355,C.brass,false);
-B(2.65,0.9,2.915,3.15,0.906,3.365,C.app,false);
-tiles(0.64,1.0,0.9,1.45);tiles(2.1,2.84,0.9,1.45);tiles(2.84,3.44,0.9,1.6);tiles(3.44,3.99,0.9,1.45);
-B(2.85,1.45,0.64,3.2,2.35,1.0,C.cab,false);B(2.85,1.45,2.1,3.2,2.35,2.84,C.cab,false);B(2.85,1.45,3.44,3.2,2.35,3.99,C.cab,false);
-front('x',2.85,dn,0.64,1.0,1.45,2.35,{k:[0.95,1.51]});front('x',2.85,dn,2.1,2.47,1.45,2.35,{k:[2.42,1.51]});front('x',2.85,dn,2.47,2.84,1.45,2.35,{k:[2.52,1.51]});front('x',2.85,dn,3.44,3.99,1.45,2.35,{k:[3.49,1.51]});
-B(2.85,1.6,2.84,3.2,2.35,3.44,C.cab,false);front('x',2.85,dn,2.84,3.44,1.6,2.35,{k:[3.14,1.66]});
-B(2.79,1.585,2.86,2.85,1.6,3.42,0,false,steelM);
+B(2.65,0.9,2.94,3.15,0.906,3.39,C.app,false);
+tiles(0.64,1.0,0.9,1.45);tiles(2.1,2.865,0.9,1.45);tiles(2.865,3.465,0.9,1.6);tiles(3.465,3.99,0.9,1.45);
+B(2.85,1.45,0.64,3.2,2.35,1.0,C.cab,false);B(2.85,1.45,2.34,3.2,2.35,2.865,C.cab,false);B(2.85,1.45,3.465,3.2,2.35,3.99,C.cab,false);B(2.85,1.45,2.10,3.2,2.35,2.118,C.cab);B(3.185,1.45,2.118,3.2,2.35,2.34,C.back,false);[1.45,1.75,2.05].forEach(y=>B(2.85,y,2.118,3.185,y+0.022,2.34,C.cab));B(2.85,2.33,2.118,3.2,2.35,2.34,C.cab);
+front('x',2.85,dn,0.64,1.0,1.45,2.35,{k:[0.95,1.51]});front('x',2.85,dn,2.34,2.865,1.45,2.35,{k:[2.815,1.51]});front('x',2.85,dn,3.465,3.99,1.45,2.35,{k:[3.515,1.51]});
+B(2.85,1.6,2.865,3.2,2.35,3.465,C.cab,false);front('x',2.85,dn,2.865,3.465,1.6,2.35,{k:[3.165,1.66]});
+B(2.79,1.585,2.885,2.85,1.6,3.445,0,false,steelM);
 B(2.53,2.35,0,3.2,2.41,0.64,C.cab);B(2.81,2.35,0.64,3.2,2.41,1.0,C.cab);B(2.81,2.35,2.1,3.2,2.41,3.99,C.cab);
 B(0,0,3.19,0.55,3.3,3.99,C.cab,false);
 [[3.19,3.59],[3.59,3.99]].forEach(([a,b],i)=>{louvre('x',0.55,1,a,b,0.05,2.35,{k:[i?a+0.04:b-0.04,1.1]});louvre('x',0.55,1,a,b,2.35,3.24,{k:[i?a+0.04:b-0.04,2.42]});});
@@ -1321,17 +1321,17 @@ g.fillStyle='#8a6d54';for(let y=60;y<440;y+=45){g.beginPath();g.moveTo(70,y-16);
 const t=new THREE.CanvasTexture(c);const m=new THREE.MeshLambertMaterial({map:t}),side=mat(0x9e8f75);
 const x0=1.84,x1=2.54,z0=0.95,z1=3.35;const r=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,0.008,z1-z0),[side,side,m,side,side,side]);r.position.set((x0+x1)/2,0.01,(z0+z1)/2);s.add(r);floors.push(r);
 const fr=mat(0xe8dfcc);[z0-0.02,z1+0.02].forEach(z=>{for(let x=x0+0.02;x<x1-0.01;x+=0.025){const f=new THREE.Mesh(new THREE.BoxGeometry(0.008,0.003,0.04),fr);f.position.set(x,0.0075,z);s.add(f);}});})();
-const BZ=[[1.75,2.23],[2.23,2.71],[2.71,3.19]];
-B(0,0,1.75,0.55,0.36,3.19,C.cab,false);
-BZ.forEach(([a,b])=>front('x',0.55,1,a,b,0.05,0.36));
-B(0,0.36,1.75,0.57,0.40,3.19,C.top);B(0.02,0.40,1.77,0.55,0.47,3.17,C.linen);
-BZ.forEach(([a,b])=>front('x',0,1,a,b,0.47,1.1));B(0,1.1,1.73,0.06,1.14,3.19,C.cab);
-[[1.78,2.22],[2.24,2.70],[2.72,3.16]].forEach(([a,b])=>{const g=new THREE.BoxGeometry(0.09,0.46,b-a);const m=new THREE.Mesh(g,mat(C.linen));m.position.set(0.1,0.71,(a+b)/2);m.rotation.z=0.21;G.add(m);});
+const BZ=[[1.79,2.2567],[2.2567,2.7233],[2.7233,3.19]];
+B(0,0,1.79,0.55,0.36,3.19,C.cab,false);
+BZ.forEach(([a,b])=>front('x',0.55,1,a,b,0.05,0.36,'cup'));
+B(0,0.36,1.79,0.57,0.40,3.19,C.top);B(0.02,0.40,1.81,0.55,0.47,3.17,C.linen);
+BZ.forEach(([a,b])=>front('x',0,1,a,b,0.47,1.1));B(0,1.1,1.79,0.06,1.14,3.19,C.cab);
+[[1.82,2.24],[2.27,2.71],[2.74,3.16]].forEach(([a,b])=>{const g=new THREE.BoxGeometry(0.09,0.46,b-a);const m=new THREE.Mesh(g,mat(C.linen));m.position.set(0.1,0.71,(a+b)/2);m.rotation.z=0.21;G.add(m);});
 B(0.60,0.72,1.915,1.22,0.76,3.065,C.wood);
 [[0.65,1.955],[1.17,1.955],[0.65,3.025],[1.17,3.025]].forEach(([x,z])=>cyl(x,0,0.72,z,0.025,C.wood));
 function chair(z0){const xa=1.30,xb=1.72;B(xa,0.44,z0,xb,0.48,z0+0.42,C.chair);[[xa+0.03,z0+0.03],[xb-0.03,z0+0.03],[xa+0.03,z0+0.39],[xb-0.03,z0+0.39]].forEach(([x,z])=>cyl(x,0,0.44,z,0.016,C.chair,8));
 cyl(xb-0.03,0.48,0.92,z0+0.03,0.016,C.chair,8);cyl(xb-0.03,0.48,0.92,z0+0.39,0.016,C.chair,8);B(xb-0.05,0.86,z0+0.02,xb,0.92,z0+0.40,C.chair);}
-const chairG=new THREE.Group();s.add(chairG);G=chairG;chair(2.03);chair(2.49);G=s;
+const chairG=new THREE.Group();s.add(chairG);G=chairG;chair(2.05);chair(2.51);G=s;
 B(0,0,0,0.05,0.86,0.40,C.cab);B(0.86,0,0,0.9,0.86,0.40,C.cab);
 louvre('z',0.40,1,0.05,0.455,0.1,0.86,{k:[0.415,0.78]});louvre('z',0.40,1,0.455,0.86,0.1,0.86,{k:[0.495,0.78]});
 B(0,0.86,0,0.91,0.90,0.41,C.top);
